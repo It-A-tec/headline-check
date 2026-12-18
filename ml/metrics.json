@@ -1,0 +1,27 @@
+{
+  "dataset": "FakeNewsNet headlines (politifact + gossipcop)",
+  "headlines_total": 21222,
+  "headlines_real": 16107,
+  "headlines_fake": 5115,
+  "held_out_fraction": 0.2,
+  "accuracy": 0.8356,
+  "macro_f1": 0.7813,
+  "per_class": {
+    "real": {
+      "precision": 0.9022,
+      "recall": 0.8786,
+      "f1-score": 0.8903,
+      "support": 3222.0
+    },
+    "fake": {
+      "precision": 0.6468,
+      "recall": 0.6999,
+      "f1-score": 0.6723,
+      "support": 1023.0
+    }
+  },
+  "accuracy_by_source": {
+    "gossipcop": 0.8422,
+    "politifact": 0.699
+  }
+}

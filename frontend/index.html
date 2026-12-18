@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Headline check: is that headline real or fake?</title>
+  <meta name="description" content="Paste a news headline and get a plain answer: Fake or Real. Log in to keep a history of your checks.">
+  <meta name="theme-color" content="#04060f">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <script src="/assets/js/boot.js"></script>
+</head>
+<body>
+  <canvas class="planet-canvas" data-asset-base="%%PLANET_ASSET_BASE%%" data-draco-path="/assets/vendor/draco/" aria-hidden="true"></canvas>
+
+  <div class="page" id="top">
+    <header class="hero">
+      <nav class="nav" aria-label="Main">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">&#9650;</span>Headline check</a>
+        <div class="nav-links">
+          <a href="#check">Check</a>
+          <a href="#how">How it works</a>
+          <a href="#accuracy">Accuracy</a>
+        </div>
+        <div class="nav-actions">
+          <a class="btn btn-ghost" href="/login" data-when="signed-out">Log in</a>
+          <a class="btn btn-ghost" href="/history" data-when="signed-in" hidden>History</a>
+          <button class="btn btn-ghost" type="button" data-action="logout" data-when="signed-in" hidden>Log out</button>
+        </div>
+      </nav>
+
+      <div class="hero-inner" id="check">
+        <h1 class="hero-title" data-reveal data-rd="60">Paste a headline. Get a straight answer.</h1>
+        <p class="hero-sub" data-reveal data-rd="180">Headline check weighs a news headline and answers with one word: Fake or Real. Every answer says how it was reached.</p>
+
+        <form class="checker" id="check-form" data-reveal data-rd="300" novalidate>
+          <label for="headline">News headline</label>
+          <textarea id="headline" name="headline" rows="3" autocomplete="off" spellcheck="true" placeholder="For example: City council approves new budget for road repairs"></textarea>
+          <div class="checker-row">
+            <span class="checker-hint" id="headline-hint" aria-hidden="true">0 / 300</span>
+            <button class="btn btn-primary" id="check-btn" type="submit">
+              <span>Check headline</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+          <div class="examples">
+            <span class="examples-label">Try an example:</span>
+            <button type="button" class="chip" data-example="Pope Francis endorses Donald Trump for president">Pope endorses Trump</button>
+            <button type="button" class="chip" data-example="Chandrayaan-3 lands on the Moon, ISRO confirms historic first for India">Chandrayaan-3 landing</button>
+            <button type="button" class="chip" data-example="NASA's Perseverance rover lands safely on Mars">Rover lands on Mars</button>
+            <button type="button" class="chip" data-example="BREAKING: Celebrity secretly married in midnight ceremony, sources reveal">Secret celebrity wedding</button>
+          </div>
+          <div class="checker-error" id="check-error" role="alert" hidden></div>
+          <div id="result" aria-live="polite">
+            <div class="verdict" id="verdict" hidden></div>
+          </div>
+          <p class="checker-note">Each answer says whether it comes from a published fact-check, a web check, or only from how the headline is written.</p>
+        </form>
+      </div>
+      <p class="hero-foot" data-reveal data-rd="420">
+        <span data-when="signed-out">Free to use. Want your checks saved? <button class="linkish" id="home-guest" type="button">Continue as guest</button> or <a href="/login?mode=register">create an account</a>.</span>
+        <span data-when="signed-in" hidden>You are logged in, so each check is saved to your <a href="/history">history</a>.</span>
+      </p>
+    </header>
+
+    <section class="section" id="how">
+      <div class="section-head">
+        <span class="eyebrow" data-reveal>How it works</span>
+        <h2 data-reveal data-rd="80">Three steps, one word</h2>
+        <p data-reveal data-rd="160">No settings and no score to interpret. You paste, it reads, you get an answer.</p>
+      </div>
+      <ol class="steps">
+        <li class="card" data-reveal data-rd="0">
+          <div class="card-icon" aria-hidden="true">1</div>
+          <h3>Paste a headline</h3>
+          <p>Copy any news headline into the box. It needs at least three words and can run up to 300 characters.</p>
+        </li>
+        <li class="card" data-reveal data-rd="90">
+          <div class="card-icon" aria-hidden="true">2</div>
+          <h3>It looks for evidence</h3>
+          <p>It looks for published fact-checks and news reports on the claim. If none match, a model trained on thousands of labeled headlines judges the wording instead, and says so.</p>
+        </li>
+        <li class="card" data-reveal data-rd="180">
+          <div class="card-icon" aria-hidden="true">3</div>
+          <h3>You get Fake or Real</h3>
+          <p>One plain answer. Log in and every check is saved to a history page that only you can see.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" id="accuracy">
+      <div class="limits">
+        <div class="limits-copy">
+          <span class="eyebrow" data-reveal>Know its limits</span>
+          <h2 data-reveal data-rd="90">Evidence first, a guess second</h2>
+          <p data-reveal data-rd="180">When a fact-check or news report matches the headline, the answer comes from it and links to it. When nothing matches, the answer is a guess from the wording, labelled as one. A carefully worded false headline can slip through that guess, and an unusual true one can be flagged.</p>
+          <ul class="limits-list" data-reveal data-rd="270">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The wording model was trained on English headlines from fact-checked news and entertainment stories.</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Political headlines are harder for it than entertainment ones.</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>When a headline matters, check the original source before you share it.</span></li>
+          </ul>
+        </div>
+        <div class="stats">
+          <div class="stat" data-reveal data-rd="0"><div class="stat-value" id="stat-accuracy">&ndash;</div><div class="stat-label">of unseen test headlines labeled correctly</div></div>
+          <div class="stat" data-reveal data-rd="80"><div class="stat-value" id="stat-total">&ndash;</div><div class="stat-label">labeled headlines it learned from</div></div>
+          <div class="stat" data-reveal data-rd="160"><div class="stat-value" id="stat-fake-recall">&ndash;</div><div class="stat-label">of fake headlines caught</div></div>
+          <div class="stat" data-reveal data-rd="240"><div class="stat-value" id="stat-real-recall">&ndash;</div><div class="stat-label">of real headlines passed as real</div></div>
+          <p class="stats-note" data-reveal data-rd="320">These figures are for the wording model alone, measured on 20% of its training data held back. Results on new headlines will vary.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cta">
+      <div class="cta-card">
+        <span class="eyebrow" data-reveal data-rd="60">Your checks, saved</span>
+        <h2 data-reveal data-rd="140">Keep every check in one place</h2>
+        <p data-reveal data-rd="220">Create a free account and each headline you check is saved to your history. Delete any of them whenever you like.</p>
+        <div class="actions" id="cta-signed-out" data-reveal data-rd="300">
+          <a class="btn btn-primary" href="/login?mode=register">Create free account</a>
+          <a class="btn btn-outline" href="/login">Log in</a>
+        </div>
+        <div class="actions" id="cta-signed-in" hidden>
+          <a class="btn btn-primary" href="/history">Open your history</a>
+          <a class="btn btn-outline" href="#check">Check another headline</a>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <div class="footer-brand">
+          <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">&#9650;</span>Headline check</a>
+          <p>A plain Fake or Real answer for news headlines.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="#check">Check</a>
+          <a href="#how">How it works</a>
+          <a href="#accuracy">Accuracy</a>
+        </nav>
+      </footer>
+      <p class="copyright">&copy; <span data-year>2026</span> Headline check</p>
+    </section>
+  </div>
+
+  <script src="/assets/js/common.js"></script>
+  <script src="/assets/js/home.js"></script>
+  <script src="/assets/js/scene.bundle.js" defer></script>
+</body>
+</html>

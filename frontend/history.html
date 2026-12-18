@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your history | Headline check</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#04060f">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <script src="/assets/js/boot.js"></script>
+</head>
+<body>
+  <canvas class="planet-canvas" data-asset-base="%%PLANET_ASSET_BASE%%" data-draco-path="/assets/vendor/draco/" data-entrance="off" aria-hidden="true"></canvas>
+
+  <div class="page">
+    <div class="subpage">
+      <nav class="nav" aria-label="Main">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">&#9650;</span>Headline check</a>
+        <div class="nav-actions">
+          <a class="btn btn-ghost" href="/">Check a headline</a>
+          <button class="btn btn-ghost" type="button" data-action="logout">Log out</button>
+        </div>
+      </nav>
+
+      <main class="subpage-main">
+        <div class="history-head">
+          <div>
+            <h1>Your history</h1>
+            <p id="history-count" aria-live="polite"></p>
+          </div>
+          <button class="btn btn-danger" id="clear-btn" type="button" hidden>Clear history</button>
+        </div>
+
+        <p class="guest-note" id="guest-note" hidden>You are using a guest account, so this history stays in this browser. <a href="/login?mode=register">Create an account</a> to keep it on any device.</p>
+        <div class="checker-error" id="history-error" role="alert" hidden></div>
+        <p class="status" id="history-status">Loading your checks&hellip;</p>
+
+        <div class="empty" id="history-empty" hidden>
+          <h2>No checks yet</h2>
+          <p>Check a headline while you are logged in and it will show up here.</p>
+          <a class="btn btn-primary" href="/">Check a headline</a>
+        </div>
+
+        <ul class="history-list" id="history-list" hidden></ul>
+        <div class="more" id="history-more" hidden>
+          <button class="btn btn-outline" id="more-btn" type="button">Load more</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/js/common.js"></script>
+  <script src="/assets/js/history.js"></script>
+  <script src="/assets/js/scene.bundle.js" defer></script>
+</body>
+</html>

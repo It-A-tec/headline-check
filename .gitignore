@@ -1,0 +1,19 @@
+# secrets and local state
+.env
+data/*.db
+data/*.db-wal
+data/*.db-shm
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# node (only needed to rebuild the planet bundle; the built file is committed)
+web-src/node_modules/
+
+# misc
+*.zip
+.DS_Store

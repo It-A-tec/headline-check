@@ -1,0 +1,4 @@
+Draco decoder (draco_decoder.js, draco_decoder.wasm, draco_wasm_wrapper.js)
+Copied unchanged from three@0.143.0, examples/js/libs/draco/gltf.
+Copyright Google. Licensed under the Apache License, Version 2.0.
+Source and full licence text: https://github.com/google/draco

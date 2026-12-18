@@ -1,0 +1,27 @@
+# One-click deploy on Render: New > Blueprint > pick this repo.
+# On the free plan the disk is wiped on every redeploy, so accounts and history reset then.
+# To keep them, switch `plan` to a paid one and uncomment the disk block (and point DATABASE_PATH at it).
+services:
+  - type: web
+    name: headline-check
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: TRUST_PROXY_HEADERS
+        value: "true"
+      - key: DATABASE_PATH
+        value: /data/headline_check.db
+      # Paste these two in the Render dashboard (Environment). Leave a key out to skip that layer.
+      - key: FACTCHECK_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+    # disk:
+    #   name: headline-data
+    #   mountPath: /data
+    #   sizeGB: 1
